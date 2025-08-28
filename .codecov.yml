@@ -1,0 +1,12 @@
+codecov:
+  require_ci_to_pass: false
+coverage:
+  precision: 2
+  round: nearest
+  range: 50..90
+ignore:
+  - web/**
+  - '**/vendor/**'
+comment:
+  layout: "reach, diff, flags, files"
+  behavior: default

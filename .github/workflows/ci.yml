@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  backend:
+    name: Go Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+      - name: Download deps
+        run: go mod download
+        working-directory: backend
+      - name: Vet & Build
+        run: go vet ./... && go build ./...
+        working-directory: backend
+      - name: Test (with coverage)
+        run: go test ./... -count=1 -coverprofile=coverage.out -covermode=atomic
+        working-directory: backend
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+            token: ${{ secrets.CODECOV_TOKEN }}
+            files: backend/coverage.out
+            flags: backend
+            fail_ci_if_error: false
+            verbose: false
+
+  frontend:
+    name: Web Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: web/package-lock.json
+      - name: Install & Build
+        run: |
+          npm ci || npm install
+          npm run build
+        working-directory: web

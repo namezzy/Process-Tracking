@@ -1,0 +1,12 @@
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY web/package*.json ./
+RUN npm install --no-audit --no-fund
+COPY web/ ./
+RUN npm run build
+
+FROM nginx:1.27-alpine
+WORKDIR /usr/share/nginx/html
+COPY --from=build /app/dist/ ./
+# simple inline nginx config via env var replacement not added (file ignored by policy)
+EXPOSE 80

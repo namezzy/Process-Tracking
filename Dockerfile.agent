@@ -1,0 +1,12 @@
+FROM golang:1.22-alpine AS build
+WORKDIR /app
+COPY backend/go.mod backend/go.sum* ./
+RUN go mod download
+COPY backend/ ./
+RUN go build -o agent ./cmd/agent
+
+FROM alpine:3.19
+WORKDIR /app
+COPY --from=build /app/agent /app/agent
+COPY agent.yaml /app/agent.yaml
+ENTRYPOINT ["/app/agent", "-config", "/app/agent.yaml"]

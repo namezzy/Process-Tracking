@@ -1,0 +1,32 @@
+version: "3.9"
+services:
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+    container_name: proc-server
+    ports:
+      - "8080:8080"
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    container_name: proc-agent
+    environment:
+      - AGENT_ID=agent1
+    depends_on:
+      - server
+    links:
+      - server
+    deploy:
+      replicas: 1
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: proc-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - server
+

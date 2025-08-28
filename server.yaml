@@ -1,0 +1,6 @@
+bind_addr: ":8080"
+retention: 1h
+eval_interval: 15s
+max_snapshots: 7200
+persistence: false
+db_dsn: "postgres://user:pass@postgres:5432/procmon?sslmode=disable"

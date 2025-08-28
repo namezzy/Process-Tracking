@@ -1,0 +1,25 @@
+# General
+.DS_Store
+*.log
+*.tmp
+*.swp
+*.env
+.env.*
+node_modules/
+web/node_modules/
+web/dist/
+coverage.out
+
+# Go
+backend/bin/
+bin/
+
+# Editor / IDE
+.idea/
+.vscode/
+
+# Build artifacts
+dist/
+
+# Logs
+logs/
